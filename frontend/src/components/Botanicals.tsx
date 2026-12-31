@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 
 type Point = [number, number];
 
@@ -33,14 +33,6 @@ export function BotanicalDefs() {
 }
 
 /** Moves with the pointer; larger depth feels closer to the viewer. */
-export function Layer({ depth, children }: { depth: number; children: ReactNode }) {
-  return (
-    <g className="layer" style={vars({ "--depth": depth })}>
-      {children}
-    </g>
-  );
-}
-
 export function Leaf({
   base,
   tip,
@@ -61,7 +53,7 @@ export function Leaf({
 
   return (
     <g transform={`translate(${base[0]} ${base[1]}) rotate(${angle})`}>
-      <g className="sway" style={vars({ "--delay": `${delay}s` })}>
+      <g>
         <g className="grow" style={vars({ "--delay": `${delay}s` })}>
           <path
             d={`M0 0C${w} ${at(0.22)} ${w} ${at(0.68)} 0 ${-length}C${-w} ${at(0.68)} ${-w} ${at(0.22)} 0 0Z`}
@@ -127,7 +119,7 @@ export function Flower({
 }) {
   return (
     <g transform={`translate(${at[0]} ${at[1]}) scale(${size / 100})`}>
-      <g className="breathe">
+      <g>
         {petals.map((angle, i) => (
           <g key={angle} transform={`rotate(${angle})`}>
             <g className="bloom" style={vars({ "--delay": `${(delay + i * 0.12).toFixed(2)}s` })}>
@@ -182,7 +174,7 @@ export function Berries({
 }) {
   return (
     <g transform={`translate(${at[0]} ${at[1]}) rotate(${rotate}) scale(${scale})`}>
-      <g className="sway" style={vars({ "--delay": `${delay}s` })}>
+      <g>
         <path
           className="draw"
           style={vars({ "--delay": `${delay}s` })}

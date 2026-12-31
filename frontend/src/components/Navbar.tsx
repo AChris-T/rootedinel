@@ -38,9 +38,19 @@ export function Navbar() {
       });
       setActive(passed.at(-1)?.href ?? "#home");
     };
+    let frame = 0;
+    const schedule = () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
     update();
-    addEventListener("scroll", update, { passive: true });
-    return () => removeEventListener("scroll", update);
+    addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", schedule);
+    };
   }, []);
 
   return (

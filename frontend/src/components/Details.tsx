@@ -27,7 +27,7 @@ export function Details() {
               width={1200}
               height={1801}
               sizes="(width >= 64rem) 32vw, 80vw"
-              className="day-image h-auto w-full"
+              className="day-image paced h-auto w-full"
             />
           </div>
           <svg viewBox="0 0 400 600" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
@@ -62,13 +62,13 @@ export function Details() {
       </Scene>
 
       <Scene mode="pass" label="Outfit of the day" className="outfits">
-        <h2 className="outfits-title font-script">
-          <Kinetic text="What to wear" effect="wave" />
+        <h2 className="outfits-title font-display">
+          <Kinetic text="What to wear" effect="lift" />
         </h2>
         {outfits.map(({ name, fabric }, i) => (
-          <div key={name} className={`outfit ${i === 0 ? "outfit-left text-gold" : "outfit-right text-choco-deep"}`}>
+          <div key={name} className={`outfit ${i === 0 ? "text-[#f6e3bd]" : "text-choco-deep"}`}>
             <div className="outfit-cloth" style={{ backgroundImage: `url(${fabric})` }} />
-            <p className="relative font-display text-[clamp(3rem,7.4vw,7.5rem)] leading-[0.98]">
+            <p className="outfit-name font-display">
               <Kinetic text={name} effect="wave" />
             </p>
           </div>

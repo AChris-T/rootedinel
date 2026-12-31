@@ -47,13 +47,37 @@ export function Moments({ motion }: { motion: Motion }) {
     let restUntil = 0;
     let touching = false;
 
-    const loop = () => items[count].offsetLeft - items[0].offsetLeft;
+    // Sizes are read once, not every frame.
+    let boxes: { left: number; width: number }[] = [];
+    let view = 0;
+    let turned = new Set<number>();
+    const survey = () => {
+      view = el.clientWidth;
+      boxes = items.map((item) => ({ left: item.offsetLeft, width: item.offsetWidth }));
+    };
+    survey();
+    const loop = () => boxes[count].left - boxes[0].left;
+    // Photos on screen face you in the middle and turn away at the edges. The
+    // browser scrolls in whole pixels, so `rest` adds the fraction to keep the glide even.
+    const turn = (rest: number) => {
+      if (calm && !choice) return;
+      const seen = new Set<number>();
+      boxes.forEach(({ left, width }, i) => {
+        const away = (left + width / 2 - position - view / 2) / ((view + width) / 2);
+        if (Math.abs(away) > 1.05) return;
+        seen.add(i);
+        const depth = Math.abs(away);
+        items[i].style.transform = `translateX(${rest.toFixed(2)}px) perspective(1100px) rotateY(${(away * 48).toFixed(2)}deg) scale(${(1 - depth * 0.26).toFixed(4)})`;
+        items[i].style.opacity = (1 - depth * 0.45).toFixed(3);
+      });
+      for (const i of turned) if (!seen.has(i)) items[i].style.transform = items[i].style.opacity = "";
+      turned = seen;
+    };
     const write = () => {
-      // The browser scrolls in whole pixels; --rest carries the fraction so the glide stays even.
       const whole = Math.floor(position);
       el.scrollLeft = whole;
       written = el.scrollLeft;
-      el.style.setProperty("--rest", `${(whole - position).toFixed(3)}px`);
+      turn(whole - position);
     };
     const wrap = () => {
       const length = loop();
@@ -70,6 +94,7 @@ export function Moments({ motion }: { motion: Motion }) {
       before = now;
       if (Math.abs(el.scrollLeft - written) > 1) {
         position = written = el.scrollLeft;
+        turn(0);
         target = null;
         restUntil = now + REST;
       }
@@ -89,15 +114,13 @@ export function Moments({ motion }: { motion: Motion }) {
     };
 
     step.current = (direction) => {
-      const half = el.clientWidth / 2;
-      const centre = (item: HTMLElement) => item.offsetLeft + item.offsetWidth / 2 - half;
       // Make room behind first, so "previous" never meets the start.
       if (position < loop() / 2) {
         position += loop();
         write();
       }
       const from = target ?? position;
-      const stops = items.map(centre);
+      const stops = boxes.map(({ left, width }) => left + width / 2 - view / 2);
       const distances = stops.map((stop) => Math.abs(stop - from));
       const nearest = distances.indexOf(Math.min(...distances));
       target = stops[Math.min(stops.length - 1, Math.max(0, nearest + direction))];
@@ -118,16 +141,22 @@ export function Moments({ motion }: { motion: Motion }) {
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
       if (!entry.isIntersecting) return;
+      survey();
+      turn(0);
       before = performance.now();
       frame = requestAnimationFrame(tick);
     });
     observer.observe(el);
+    const sizes = new ResizeObserver(survey);
+    for (const item of [el, ...items]) sizes.observe(item);
     el.addEventListener("pointerdown", press);
     el.addEventListener("touchend", release);
     el.addEventListener("touchcancel", release);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      sizes.disconnect();
+      for (const item of items) item.style.transform = item.style.opacity = "";
       el.removeEventListener("pointerdown", press);
       el.removeEventListener("touchend", release);
       el.removeEventListener("touchcancel", release);

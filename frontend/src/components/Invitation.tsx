@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BotanicalDefs } from "./Botanicals";
 import { Details } from "./Details";
 import { Envelope } from "./Envelope";
 import { Footer } from "./Footer";
@@ -40,6 +41,7 @@ export function Invitation() {
   return (
     <div data-motion={motion}>
       <main ref={content} tabIndex={-1} inert={phase !== "open"} className="relative outline-none">
+        <BotanicalDefs />
         <Navbar />
         <Hero
           take={take}

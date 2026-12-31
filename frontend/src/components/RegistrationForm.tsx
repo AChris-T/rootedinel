@@ -81,7 +81,7 @@ export function RegistrationForm() {
       <div className="reply-photo">
         <Image src="/photos/ring.webp" alt="The couple laughing as she holds her engagement ring out to the camera" fill sizes="(width >= 64rem) 50vw, 100vw" />
       </div>
-      <div className="reply-card">
+      <div className="reply-card paced">
         <svg viewBox="0 0 200 200" className="reply-flowers" aria-hidden="true">
           <Stem d="M20 60Q80 70 120 110M120 110Q160 140 170 200" />
           <Leaf base={[60, 68]} tip={[-20, 20]} width={0.38} />

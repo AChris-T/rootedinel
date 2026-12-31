@@ -4,8 +4,55 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
+type Mode = "pin" | "pass";
+const tracked = new Map<HTMLElement, { mode: Mode; last: string; paced: HTMLCollectionOf<Element> }>();
+let frame = 0;
+
+/** Reads every section before writing to any, so the page is laid out once a frame at most. */
+function measure() {
+  frame = 0;
+  const changes: [HTMLCollectionOf<Element>, string][] = [];
+  const live: [HTMLElement, boolean][] = [];
+  for (const [el, state] of tracked) {
+    const { top, bottom, height } = el.getBoundingClientRect();
+    live.push([el, bottom > -100 && top < innerHeight + 100]);
+    const p = state.mode === "pin" ? -top / Math.max(1, height - innerHeight) : (innerHeight - top) / height;
+    const next = clamp(p).toFixed(3);
+    if (next !== state.last) {
+      state.last = next;
+      changes.push([state.paced, next]);
+    }
+  }
+  for (const [paced, value] of changes) {
+    for (const el of paced) (el as HTMLElement | SVGElement).style.setProperty("--p", value);
+  }
+  for (const [el, on] of live) if (el.hasAttribute("data-live") !== on) el.toggleAttribute("data-live", on);
+}
+
+function schedule() {
+  frame ||= requestAnimationFrame(measure);
+}
+
+function track(el: HTMLElement, mode: Mode) {
+  if (tracked.size === 0) {
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+  }
+  tracked.set(el, { mode, last: "", paced: el.getElementsByClassName("paced") });
+  schedule();
+  return () => {
+    tracked.delete(el);
+    if (tracked.size === 0) {
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+    }
+  };
+}
+
 /**
  * A section that knows how far it has been scrolled, as --p from 0 to 1.
+ * Only elements with the "paced" class receive it: handing it to the whole
+ * section would restyle everything inside on every frame.
  * "pin": progress while its sticky child is held on screen.
  * "pass": progress from first entering the screen to being fully shown.
  * Without JavaScript --p stays 1, the finished state.
@@ -18,7 +65,7 @@ export function Scene({
   children,
 }: {
   id?: string;
-  mode: "pin" | "pass";
+  mode: Mode;
   className?: string;
   label?: string;
   children: ReactNode;
@@ -26,26 +73,7 @@ export function Scene({
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const { top, height } = el.getBoundingClientRect();
-      const p = mode === "pin" ? -top / Math.max(1, height - innerHeight) : (innerHeight - top) / height;
-      el.style.setProperty("--p", clamp(p).toFixed(4));
-    };
-    const schedule = () => {
-      frame ||= requestAnimationFrame(measure);
-    };
-    measure();
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
-    };
+    if (ref.current) return track(ref.current, mode);
   }, [mode]);
 
   return (

@@ -16,9 +16,9 @@ export function Story() {
   return (
     <>
       <Scene id="story" mode="pin" label="Our story" className="story">
-        <div className="story-stage">
+        <div className="story-stage paced">
           <div className="story-photo">
-            <Image src="/photos/roses-wide.webp" alt="" fill sizes="(width >= 64rem) 100vw, 160vw" className="object-cover object-[56%_30%]" />
+            <Image src="/photos/roses-wide.webp" alt="" fill sizes="(width >= 64rem) 100vw, 160vw" className="paced object-cover object-[56%_30%]" />
           </div>
           <div className="story-text">
             <h2 className="font-script text-6xl text-gold sm:text-7xl lg:text-8xl">Our story</h2>
@@ -28,13 +28,13 @@ export function Story() {
                   <span className="sr-only">{story.text}</span>
                   <span aria-hidden="true">
                     {words.map((word, i) => (
-                      <span key={i} className="lit" style={{ "--at": (0.36 + (i / words.length) * 0.46).toFixed(3) } as CSSProperties}>
+                      <span key={i} className="lit paced" style={{ "--at": (0.36 + (i / words.length) * 0.46).toFixed(3) } as CSSProperties}>
                         {word}{" "}
                       </span>
                     ))}
                   </span>
                 </p>
-                <footer className="lit mt-6 text-lg text-gold lg:text-xl" style={{ "--at": 0.84 } as CSSProperties}>
+                <footer className="lit paced mt-6 text-lg text-gold lg:text-xl" style={{ "--at": 0.84 } as CSSProperties}>
                   {story.reference}
                 </footer>
               </blockquote>

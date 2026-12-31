@@ -1,13 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gift, monogram, wishlist } from "@/lib/wedding";
 import { Flower } from "./Botanicals";
 import { Kinetic, Scene } from "./Scene";
 
 export function Gifts() {
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
+
+  const wall = useRef<HTMLUListElement>(null);
+
+  // Each photo rises into place once, as it comes into view.
+  useEffect(() => {
+    if (!wall.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.setAttribute("data-seen", "");
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    for (const item of wall.current.children) observer.observe(item);
+    return () => observer.disconnect();
+  }, []);
 
   async function copy() {
     try {
@@ -24,14 +43,13 @@ export function Gifts() {
         <h2 className="text-center font-script text-6xl text-bronze sm:text-7xl lg:text-8xl">
           <Kinetic text="Our wishlist" effect="wave" />
         </h2>
-        <ul className="wishes">
-          {wishlist.map(({ name, note, photos }, i) => {
+        <ul ref={wall} className="wishes">
+          {wishlist.map(({ name, note, photos }) => {
             const wide = name === "Car" || name === "Smart TV";
             return (
               <li
                 key={name}
                 className={`wish ${wide ? "wish-wide" : ""}`}
-                style={{ "--at": (0.14 + i * 0.03).toFixed(3) } as CSSProperties}
               >
                 {photos.map((src) => (
                   <span key={src} className="wish-photo">
@@ -49,7 +67,7 @@ export function Gifts() {
       </div>
 
       <div className="gift-side">
-        <div className="gift-card">
+        <div className="gift-card paced">
           <div className="flex items-start justify-between">
             <p className="font-display text-2xl sm:text-3xl">{monogram}</p>
             <svg viewBox="-110 -110 220 220" className="size-14 sm:size-16" aria-hidden="true">
