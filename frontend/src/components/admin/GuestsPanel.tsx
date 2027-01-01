@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { exportGuests, shortDate } from "@/lib/guestList";
 import { useAdmin } from "@/lib/store";
-import { dismiss } from "@/lib/toast";
+import { dismiss, notify } from "@/lib/toast";
 import type { Guest } from "@/lib/types";
+import { AddGuestDialog } from "./AddGuestDialog";
 import { GuestDrawer } from "./GuestDrawer";
 import { Icon } from "./Icon";
 import { InvitationDialog } from "./InvitationDialog";
@@ -37,6 +38,7 @@ export function GuestsPanel() {
   const [sort, setSort] = useState<keyof typeof SORTS>("newest");
   const [page, setPage] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
   const [cardId, setCardId] = useState<string | null>(null);
 
   const inviters = [...new Set(guests.map((g) => g.invitedBy))].sort((a, b) => a.localeCompare(b));
@@ -66,10 +68,16 @@ export function GuestsPanel() {
       <PageHeader
         title="Guests"
         actions={
-          <button type="button" onClick={() => exportGuests(shown)} disabled={!shown.length} className="admin-button">
-            <Icon name="download" className="size-5" />
-            Export {shown.length === guests.length ? "all" : "these"}
-          </button>
+          <>
+            <button type="button" onClick={() => exportGuests(shown)} disabled={!shown.length} className="admin-button">
+              <Icon name="download" className="size-5" />
+              Export {shown.length === guests.length ? "all" : "these"}
+            </button>
+            <button type="button" onClick={() => setAdding(true)} className="admin-button admin-primary">
+              <Icon name="add" className="size-5" />
+              Add guest
+            </button>
+          </>
         }
       >
         Approve replies, find a guest and send their invitation.
@@ -172,6 +180,13 @@ export function GuestsPanel() {
         </div>
       </div>
 
+      {adding && (
+        <AddGuestDialog
+          inviters={inviters}
+          onClose={() => setAdding(false)}
+          onAdded={(guest, approve) => (approve ? void change(guest, "approved") : notify(`${guest.fullName} was added, and is waiting for approval.`))}
+        />
+      )}
       {open && !card && (
         <GuestDrawer key={open.id} guest={open} busy={busy === open.id} onChange={(status) => change(open, status)} onInvitation={() => setCardId(open.id)} onClose={() => setOpenId(null)} />
       )}

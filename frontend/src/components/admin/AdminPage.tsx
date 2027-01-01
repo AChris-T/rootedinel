@@ -69,7 +69,7 @@ export function AdminPage() {
   return (
     <div className="admin min-h-svh bg-[#f3f6fb] text-royal-deep lg:grid lg:grid-cols-[16rem_1fr]">
       <header className="flex flex-col bg-royal-deep text-paper lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:p-4">
-        <div className="flex items-center justify-between px-5 pt-3 lg:block lg:px-3 lg:pt-4">
+        <div className="flex items-center justify-between px-5 py-2.5 lg:block lg:px-3 lg:pt-4 lg:pb-0">
           <p className="flex items-center gap-2.5 font-display text-2xl lg:text-3xl">
             <Logo light className="h-9 w-auto lg:h-12" />
             {monogram}
@@ -85,13 +85,15 @@ export function AdminPage() {
           </div>
         </div>
 
-        <nav aria-label="Admin sections" className="grid grid-cols-5 gap-1 p-2 lg:mt-8 lg:grid-cols-1 lg:p-0">
+        <nav aria-label="Admin sections" className="admin-nav">
           {Object.entries(SECTIONS).map(([id, { name, icon }]) => (
-            <a key={id} href={`#${id}`} aria-current={id === active ? "page" : undefined} className="side-link max-lg:flex-col max-lg:gap-1 max-lg:px-0.5 max-lg:text-[0.8rem] max-lg:whitespace-nowrap">
-              <Icon name={icon} />
+            <a key={id} href={`#${id}`} aria-current={id === active ? "page" : undefined} data-main={id === "check-in" || undefined} className="side-link">
+              <span className="nav-icon">
+                <Icon name={icon} />
+              </span>
               {name}
               {id === "guests" && waiting > 0 && (
-                <span className="rounded-full bg-sky px-2 text-sm font-semibold text-royal-deep max-lg:absolute max-lg:top-1 max-lg:right-1 lg:ml-auto">
+                <span className="nav-count">
                   {waiting}
                   <span className="sr-only"> waiting for approval</span>
                 </span>
@@ -124,7 +126,7 @@ export function AdminPage() {
             Updated {timeOf(updatedAt)}
           </button>
         </div>
-        <main className="mx-auto max-w-7xl px-4 py-7 sm:px-8 lg:py-9">
+        <main className="mx-auto max-w-7xl px-4 pt-7 pb-[calc(7.5rem+env(safe-area-inset-bottom))] sm:px-8 lg:py-9">
           <Panel />
         </main>
       </div>

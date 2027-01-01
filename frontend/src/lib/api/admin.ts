@@ -1,4 +1,4 @@
-import type { CheckIn, Guest, GuestList, GuestStatus, Photo, Story } from "../types";
+import type { CheckIn, Guest, GuestList, GuestStatus, Photo, Registration, Story } from "../types";
 import { api } from "./client";
 
 /** What needs the admin login. */
@@ -7,6 +7,7 @@ export const adminApi = {
   logOut: async () => void (await api.post("/admin/logout")),
 
   guests: async () => (await api.get<GuestList>("/admin/guests")).data,
+  addGuest: async (form: Registration) => (await api.post<Guest>("/admin/guests", form)).data,
   setStatus: async (id: string, status: GuestStatus) => (await api.patch<Guest>(`/admin/guests/${id}`, { status })).data,
   emailInvitation: async (id: string, card: Blob) => {
     const form = new FormData();

@@ -15,7 +15,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { CheckInDto, StatusDto } from '../guests/guests.dto.js';
+import { CheckInDto, RegisterDto, StatusDto } from '../guests/guests.dto.js';
 import { GuestsService } from '../guests/guests.service.js';
 import { IMAGE_LIMIT, imageKind } from '../images.js';
 import { MailService } from '../mail/mail.service.js';
@@ -36,6 +36,11 @@ export class AdminController {
   @Get('guests')
   async list() {
     return { guests: await this.guests.list(), emailReady: this.mail.ready };
+  }
+
+  @Post('guests')
+  addGuest(@Body() form: RegisterDto) {
+    return this.guests.register(form);
   }
 
   @Patch('guests/:id')
