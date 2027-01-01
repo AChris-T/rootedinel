@@ -46,20 +46,20 @@ export function PhotosPanel() {
       <h1 className="font-display text-4xl">Photo moments</h1>
       <p className="mt-2 max-w-2xl text-lg">These scroll across the end of the website in this order.</p>
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <label className="admin-button admin-primary mb-0 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-choco">
+        <label className="admin-button admin-primary mb-0 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-royal">
           Add photos
           <input type="file" accept="image/*" multiple onChange={upload} className="sr-only" />
         </label>
         <p role="status">{status}</p>
       </div>
       {photos.length === 0 && (
-        <p className="mt-8 rounded-2xl border border-bronze/40 p-8 text-center text-lg">
+        <p className="mt-8 rounded-2xl border border-cobalt/40 p-8 text-center text-lg">
           No photos yet. The website hides this section until you add one.
         </p>
       )}
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {photos.map((photo, i) => (
-          <li key={photo.id} className="rounded-2xl border border-bronze/40 p-4">
+          <li key={photo.id} className="rounded-2xl border border-cobalt/40 p-4">
             <Image
               src={photo.src}
               alt={photo.alt}
@@ -67,7 +67,7 @@ export function PhotosPanel() {
               height={photo.height}
               unoptimized={photo.src.startsWith("data:")}
               sizes="22rem"
-              className="h-64 w-full rounded-xl bg-choco/10 object-contain"
+              className="h-64 w-full rounded-xl bg-royal/10 object-contain"
             />
             <label htmlFor={`alt-${photo.id}`} className="mt-4">
               Description for blind guests

@@ -33,7 +33,7 @@ export function CheckInPanel() {
       </form>
       <div role="status" className="mt-6 max-w-xl">
         {outcome && (
-          <div className={`rounded-2xl p-6 ${outcome.result === "admitted" ? "bg-[#cfe3c8]" : outcome.result === "already-used" ? "bg-[#f3dfb8]" : "bg-[#f0cdc2]"}`}>
+          <div className={`rounded-2xl p-6 ${outcome.result === "admitted" ? "bg-[#cfe3c8]" : outcome.result === "already-used" ? "bg-[#e3e9f2]" : "bg-[#f0cdc2]"}`}>
             <p className="font-display text-3xl">
               {outcome.result === "admitted" ? "Welcome" : outcome.result === "already-used" ? "Already checked in" : "Not a valid invitation"}
             </p>

@@ -6,10 +6,10 @@ export type Motion = "auto" | "on" | "off";
 
 type Petal = { x: number; y: number; speed: number; size: number; angle: number; spin: number; flip: number; color: string };
 
-const COLORS = ["#e3bf82", "#c9974f", "#a5754f"];
+const COLORS = ["#ffffff", "#d9e0ea", "#8ed0f5"];
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
-/** A few gold petals drifting slowly down behind the words and the photo. */
+/** A few silver and sky petals drifting slowly down behind the words and the photo. */
 export function Petals({ motion }: { motion: Motion }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -33,7 +33,8 @@ export function Petals({ motion }: { motion: Motion }) {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
     const make = (y: number): Petal => ({
-      x: between(-0.05, 1) * width,
+      // On wide screens, keep clear of the words on the left.
+      x: between(width < 1024 ? 0 : 0.5, 1) * width,
       y,
       speed: between(0.3, 0.6),
       size: between(6, 11),
@@ -44,7 +45,7 @@ export function Petals({ motion }: { motion: Motion }) {
     });
 
     resize();
-    const petals = Array.from({ length: width < 700 ? 8 : 16 }, () => make(between(0, height)));
+    const petals = Array.from({ length: width < 1024 ? 7 : 14 }, () => make(between(0, height)));
 
     const draw = (now: number) => {
       // Normalised to 60fps so fast screens don't speed the petals up.

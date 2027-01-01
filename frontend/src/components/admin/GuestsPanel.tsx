@@ -11,7 +11,7 @@ const FILTERS: { value: GuestStatus | "all"; label: string }[] = [
   { value: "all", label: "All" },
 ];
 const STATUS: Record<GuestStatus, { label: string; style: string }> = {
-  pending: { label: "Waiting", style: "bg-[#f3dfb8]" },
+  pending: { label: "Waiting", style: "bg-[#e3e9f2]" },
   approved: { label: "Approved", style: "bg-[#cfe3c8]" },
   declined: { label: "Declined", style: "bg-[#f0cdc2]" },
 };
@@ -72,11 +72,11 @@ export function GuestsPanel() {
       </p>
 
       {shown.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-bronze/40 p-8 text-center text-lg">
+        <p className="mt-8 rounded-2xl border border-cobalt/40 p-8 text-center text-lg">
           {query || inviter ? "No guests match your search." : "No guests here yet."}
         </p>
       ) : (
-        <ul className="mt-6 divide-y divide-bronze/30 border-y border-bronze/30">
+        <ul className="mt-6 divide-y divide-cobalt/30 border-y border-cobalt/30">
           {shown.map((guest) => (
             <li key={guest.id} className="grid gap-x-8 gap-y-3 py-5 md:grid-cols-[1.3fr_1.2fr_auto]">
               <div className="min-w-0">

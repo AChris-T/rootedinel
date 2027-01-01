@@ -8,7 +8,7 @@ export function Details() {
     <>
       <Scene id="details" mode="pass" label="The wedding day" className="day">
         <div className="day-date">
-          <p className="font-script text-5xl text-choco lg:text-6xl">
+          <p className="font-script text-5xl text-royal lg:text-6xl">
             <Kinetic text={dateParts.weekday} effect="wave" />
           </p>
           <p className="day-number">
@@ -51,7 +51,7 @@ export function Details() {
             <Kinetic text={wedding.address} effect="lift" />
           </address>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a href={mapHref} target="_blank" rel="noopener noreferrer" className="button button-choco">
+            <a href={mapHref} target="_blank" rel="noopener noreferrer" className="button button-royal">
               Get directions
             </a>
             <a href={calendarHref} download="wedding.ics" className="button button-outline">
@@ -66,7 +66,7 @@ export function Details() {
           <Kinetic text="What to wear" effect="lift" />
         </h2>
         {outfits.map(({ name, fabric }, i) => (
-          <div key={name} className={`outfit ${i === 0 ? "text-[#f6e3bd]" : "text-choco-deep"}`}>
+          <div key={name} className={`outfit ${i === 0 ? "bg-royal text-paper" : "bg-sky text-royal-deep"}`}>
             <div className="outfit-cloth" style={{ backgroundImage: `url(${fabric})` }} />
             <p className="outfit-name font-display">
               <Kinetic text={name} effect="wave" />

@@ -29,8 +29,8 @@ const [weekday, day, month, year] = wedding.dateLabel.replace(",", "").split(" "
 export const dateParts = { weekday, day, month, year };
 
 export const outfits = [
-  { name: "Choco Brown", fabric: "/satin-choco.webp" },
-  { name: "Champagne Gold", fabric: "/satin-gold.webp" },
+  { name: "Royal Blue", fabric: "/satin-royal.webp" },
+  { name: "Sky Blue", fabric: "/satin-sky.webp" },
 ];
 
 export const gift = { accountNumber: "0234785929", bank: "GTB", accountName: "Happiness Olugbenga" };
@@ -44,7 +44,7 @@ export const wishlist: Wish[] = [
   { name: "Car", note: "Toyota Corolla or Toyota RAV4", photos: ["/wishlist/corolla.webp", "/wishlist/rav4.webp"] },
   { name: "Air fryer", photos: ["/wishlist/air-fryer.webp"] },
   { name: "Washing machine", photos: ["/wishlist/washing-machine.webp"] },
-  { name: "Generator", photos: ["/wishlist/generator.webp"] },
+  { name: "Generator", photos: ["/wishlist/petrol-generator.webp"] },
   { name: "Rechargeable standing fan", photos: ["/wishlist/standing-fan.webp"] },
   { name: "Microwave", photos: ["/wishlist/microwave.webp"] },
   { name: "Solar/Inverter system", photos: ["/wishlist/solar.webp"] },

@@ -40,7 +40,7 @@ export function Gifts() {
   return (
     <Scene id="gifts" mode="pass" label="Gifts and support" className="gifts">
       <div>
-        <h2 className="text-center font-script text-6xl text-bronze sm:text-7xl lg:text-8xl">
+        <h2 className="text-center font-script text-6xl text-cobalt sm:text-7xl lg:text-8xl">
           <Kinetic text="Our wishlist" effect="wave" />
         </h2>
         <ul ref={wall} className="wishes">
@@ -86,7 +86,7 @@ export function Gifts() {
         <p className="font-display text-3xl leading-tight text-balance lg:text-5xl">
           <Kinetic text="To bless us with a cash gift, send it to this account." effect="lift" />
         </p>
-        <button type="button" onClick={copy} className="button button-choco mt-8">
+        <button type="button" onClick={copy} className="button button-royal mt-8">
           {copied === "yes" ? "Copied" : "Copy account number"}
         </button>
         <p role="status" className="mt-3 min-h-6">

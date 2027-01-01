@@ -2,8 +2,15 @@
 
 import type { CSSProperties } from "react";
 import { ArchScene } from "./ArchScene";
+import { HeroDecor } from "./HeroDecor";
 import { InvitationText } from "./InvitationText";
 import { Petals, type Motion } from "./Petals";
+
+// left, top, size in rem, delay and length of the twinkle in seconds
+const SPARKLES = [
+  [53, 24, 1.5, 0, 5], [60, 44, 0.9, 1.7, 4], [72, 13, 1.1, 3.1, 6], [84, 17, 1.7, 0.9, 5.5], [96, 30, 1.2, 2.4, 4.5],
+  [97, 52, 0.8, 4, 5], [50, 66, 1.1, 2.9, 6], [8, 20, 1.2, 3.6, 5.5], [44, 14, 0.8, 1.2, 4.5], [5, 74, 1, 0.5, 6],
+];
 
 export function Hero({
   take,
@@ -17,13 +24,26 @@ export function Hero({
   return (
     <section
       id="home"
-      className="hero relative isolate flex h-svh flex-col overflow-hidden side:block"
+      className="hero relative isolate flex min-h-svh flex-col overflow-hidden side:block side:h-svh"
     >
-      <div className="window-light" aria-hidden="true" />
+      <div className="silk" aria-hidden="true">
+        <div />
+        <div />
+      </div>
       <Petals motion={motion} />
+      <div className="pointer-events-none absolute inset-0 z-[5]" aria-hidden="true">
+        {SPARKLES.map(([left, top, size, delay, time]) => (
+          <span
+            key={`${left}-${top}`}
+            className="sparkle"
+            style={{ left: `${left}%`, top: `${top}%`, width: `${size}rem`, animationDelay: `${delay}s`, animationDuration: `${time}s` }}
+          />
+        ))}
+      </div>
 
       {/* Changing the key remounts everything inside, replaying the opening. */}
       <div key={take} className="contents">
+        <HeroDecor />
         <div className="relative z-10 px-6 pt-28 text-center short:pt-28 sm:px-10 sm:pt-36 side:flex side:h-full side:w-[54%] side:flex-col side:justify-center side:pb-8 side:pl-[6vw] side:pr-0 side:pt-28">
           <InvitationText />
           <div
@@ -47,9 +67,9 @@ export function Hero({
           </div>
         </div>
 
-        <div className="relative mx-auto mt-8 min-h-0 short:mt-5 w-[min(72vw,26rem)] flex-1 side:absolute side:bottom-0 side:right-[4.5vw] side:mt-0 side:w-[min(38vw,73svh)]">
+        <div className="relative mx-auto mt-auto w-[min(88vw,40rem)] pt-12 side:absolute side:pt-0 side:bottom-0 side:right-[4.5vw] side:mt-0 side:w-[min(38vw,73svh)]">
           <div className="arch-glow" aria-hidden="true" />
-          <div className="relative h-[135%] side:h-auto">
+          <div className="relative">
             <ArchScene />
           </div>
         </div>

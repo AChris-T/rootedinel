@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { BotanicalDefs } from "./Botanicals";
 import { Details } from "./Details";

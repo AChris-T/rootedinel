@@ -9,9 +9,9 @@ export function ArchScene() {
     <svg
       viewBox="0 0 774 845"
       preserveAspectRatio="xMidYMin meet"
-      className="block size-full overflow-visible side:h-auto"
+      className="block h-auto w-full overflow-visible"
       role="img"
-      aria-label={`${wedding.partnerOne} and ${wedding.partnerTwo}, framed by an arch of gold flowers`}
+      aria-label={`${wedding.partnerOne} and ${wedding.partnerTwo}, framed by an arch of silver flowers`}
     >
       <defs>
         <clipPath id="arch-opening">
@@ -42,7 +42,7 @@ export function ArchScene() {
         pathLength={1}
         d="M0 846V387A387 387 0 0 1 774 387V846"
         fill="none"
-        stroke="#fbf3e4"
+        stroke="#ffffff"
         strokeWidth="3"
       />
 

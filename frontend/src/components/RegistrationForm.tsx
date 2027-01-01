@@ -90,10 +90,10 @@ export function RegistrationForm() {
           <Berries at={[90, 80]} rotate={52} scale={0.6} />
           <Flower at={[122, 104]} size={62} />
         </svg>
-        <h2 className="reply-title font-script text-bronze">
+        <h2 className="reply-title font-script text-cobalt">
           <Kinetic text="Will you join us?" effect="wave" />
         </h2>
-        <p className="mt-[1.4svh] text-base lg:text-lg">
+        <p className="mt-[1.4svh] text-base lg:pr-24 lg:text-lg">
           <Kinetic text="Fill in this card. Once we confirm your details, your personal invitation will follow." effect="lift" />
         </p>
 
@@ -147,7 +147,7 @@ export function RegistrationForm() {
             <textarea {...field("message")} rows={2} maxLength={500} />
           </div>
           <div className="col-span-2">
-            <button type="submit" className="button button-choco">
+            <button type="submit" className="button button-royal">
               Send my reply
             </button>
             <p role="alert" className="mt-2 text-[#9a2f14] empty:mt-0">

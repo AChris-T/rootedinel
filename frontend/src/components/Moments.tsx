@@ -172,7 +172,7 @@ export function Moments({ motion }: { motion: Motion }) {
         <span>{`${wedding.hashtag}   `.repeat(6)}</span>
       </p>
       <div className="relative flex flex-wrap items-end justify-between gap-6 px-6 lg:px-[6vw]">
-        <h2 className="font-script text-6xl text-gold sm:text-7xl lg:text-8xl">
+        <h2 className="font-script text-6xl text-royal sm:text-7xl lg:text-8xl">
           <Kinetic text="Our moments" effect="wave" />
         </h2>
         <div className="flex gap-3">

@@ -23,11 +23,11 @@ export function AdminPage() {
   const Panel = PANELS[active];
 
   return (
-    <div className="admin min-h-svh bg-ivory text-choco">
-      <header className="bg-choco text-ivory">
+    <div className="admin min-h-svh bg-paper text-royal">
+      <header className="bg-royal text-paper">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5">
-          <p className="font-display text-2xl text-gold">{monogram} admin</p>
-          <Link href="/" className="underline decoration-gold underline-offset-4 hover:text-gold">
+          <p className="font-display text-2xl text-silver">{monogram} admin</p>
+          <Link href="/" className="underline decoration-silver underline-offset-4 hover:text-silver">
             View the website
           </Link>
         </div>
@@ -38,7 +38,7 @@ export function AdminPage() {
               type="button"
               onClick={() => setActive(name)}
               aria-current={name === active ? "page" : undefined}
-              className="cursor-pointer rounded-t-xl px-4 py-3 whitespace-nowrap hover:text-gold aria-[current]:bg-ivory aria-[current]:font-semibold aria-[current]:text-choco sm:px-6"
+              className="cursor-pointer rounded-t-xl px-4 py-3 whitespace-nowrap hover:text-silver aria-[current]:bg-paper aria-[current]:font-semibold aria-[current]:text-royal sm:px-6"
             >
               {name}
             </button>
@@ -51,7 +51,7 @@ export function AdminPage() {
       </main>
 
       <footer className="mx-auto max-w-6xl px-5 pb-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-bronze/40 pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-cobalt/40 pt-6">
           <p className="max-w-2xl text-pretty">
             Test version: everything here is saved only in this browser, there is no login yet, and no emails are sent.
           </p>

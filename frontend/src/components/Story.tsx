@@ -21,7 +21,7 @@ export function Story() {
             <Image src="/photos/roses-wide.webp" alt="" fill sizes="(width >= 64rem) 100vw, 160vw" className="paced object-cover object-[56%_30%]" />
           </div>
           <div className="story-text">
-            <h2 className="font-script text-6xl text-gold sm:text-7xl lg:text-8xl">Our story</h2>
+            <h2 className="font-script text-6xl text-silver sm:text-7xl lg:text-8xl">Our story</h2>
             {short && (
               <blockquote className="mt-6 lg:mt-8">
                 <p className="font-display text-[clamp(1.75rem,min(4.3vw,7.4svh),4.25rem)] leading-[1.22] text-balance">
@@ -34,7 +34,7 @@ export function Story() {
                     ))}
                   </span>
                 </p>
-                <footer className="lit paced mt-6 text-lg text-gold lg:text-xl" style={{ "--at": 0.84 } as CSSProperties}>
+                <footer className="lit paced mt-6 text-lg text-silver lg:text-xl" style={{ "--at": 0.84 } as CSSProperties}>
                   {story.reference}
                 </footer>
               </blockquote>
@@ -43,14 +43,14 @@ export function Story() {
         </div>
       </Scene>
       {!short && (
-        <div className="bg-choco-deep px-6 py-24 text-ivory">
+        <div className="bg-royal-deep px-6 py-24 text-paper">
           <div className="mx-auto max-w-3xl space-y-8 text-xl leading-relaxed lg:text-2xl lg:leading-relaxed">
             {story.text.split(/\n\s*\n/).map((paragraph, i) => (
               <p key={i} className="text-pretty whitespace-pre-line">
                 <Kinetic text={paragraph} effect="lift" />
               </p>
             ))}
-            {story.reference && <p className="text-gold">{story.reference}</p>}
+            {story.reference && <p className="text-silver">{story.reference}</p>}
           </div>
         </div>
       )}

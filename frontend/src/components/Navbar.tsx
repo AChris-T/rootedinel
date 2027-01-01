@@ -59,7 +59,7 @@ export function Navbar() {
         aria-label="Main"
         className="enter mx-auto flex items-center justify-between px-6 py-4 sm:px-10 lg:px-[6vw]"
       >
-        <a href="#home" className="flex items-center gap-3 font-display text-3xl text-gold lg:text-4xl">
+        <a href="#home" className="flex items-center gap-3 font-display text-3xl text-silver lg:text-4xl">
           <svg viewBox="-110 -110 220 220" className="size-11 lg:size-12" aria-hidden="true">
             <Flower at={[0, 0]} size={100} petals={[0, 72, 144, 216, 288]} />
           </svg>
@@ -69,7 +69,7 @@ export function Navbar() {
         <div className="flex items-center gap-3 md:gap-8 lg:gap-12">
           <ul
             id="site-menu"
-            className={`${open ? "flex" : "hidden"} absolute inset-x-6 top-22 flex-col gap-1 rounded-2xl border border-gold/30 bg-choco-deep p-4 text-lg shadow-2xl md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-12`}
+            className={`${open ? "flex" : "hidden"} absolute inset-x-6 top-22 flex-col gap-1 rounded-2xl border border-silver/30 bg-royal-deep p-4 text-lg shadow-2xl md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:shadow-none lg:gap-12`}
           >
             {LINKS.map(({ href, label }) => (
               <li key={href}>
@@ -77,7 +77,7 @@ export function Navbar() {
                   href={href}
                   onClick={() => setOpen(false)}
                   aria-current={active === href ? "location" : undefined}
-                  className="nav-link block px-3 py-2 text-ivory md:px-0 md:py-1"
+                  className="nav-link block px-3 py-2 text-paper md:px-0 md:py-1"
                 >
                   {label}
                 </a>

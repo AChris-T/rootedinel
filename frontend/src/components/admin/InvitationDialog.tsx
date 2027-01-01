@@ -44,12 +44,14 @@ export function InvitationDialog({ guest, onClose }: { guest: Guest; onClose: ()
       ref={dialog}
       onClose={onClose}
       aria-labelledby="iv-title"
-      className="m-auto max-h-[94svh] w-[min(94vw,52rem)] overflow-y-auto rounded-3xl bg-ivory p-6 text-choco backdrop:bg-black/70 sm:p-8"
+      className="m-auto max-h-[94svh] w-[min(94vw,30rem)] overflow-y-auto rounded-3xl bg-paper text-royal backdrop:bg-royal-deep/80 lg:w-[min(94vw,66rem)]"
     >
-      <div className="grid gap-8 sm:grid-cols-2">
-        <canvas ref={canvas} width={1080} height={1620} role="img" aria-label={`Invitation for ${fullName}, code ${code}`} className="h-auto w-full rounded-xl bg-choco" />
-        <div className="flex flex-col items-start">
-          <h2 id="iv-title" className="font-display text-3xl break-words">
+      <div className="grid lg:grid-cols-[auto_1fr]">
+        <div className="bg-[#dfe5ee] p-5 lg:p-6">
+          <canvas ref={canvas} width={1080} height={1620} role="img" aria-label={`Invitation for ${fullName}, code ${code}`} className="h-auto w-full rounded-lg bg-royal shadow-2xl lg:h-[calc(94svh-3rem)] lg:max-h-[54rem] lg:w-auto" />
+        </div>
+        <div className="flex flex-col items-start justify-center p-6 lg:p-10">
+          <h2 id="iv-title" className="font-display text-3xl wrap-anywhere xl:text-4xl">
             Invitation for {fullName}
           </h2>
           <p className="mt-4">

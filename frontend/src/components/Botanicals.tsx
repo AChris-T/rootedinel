@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
-
-type Point = [number, number];
+import { PETAL, PETAL_ANGLES, PETAL_SHADE, PETAL_VEINS, STAMENS, type Point } from "@/lib/flowerShapes";
 
 const vars = (values: Record<string, string | number>) => values as CSSProperties;
 
@@ -10,22 +9,22 @@ export function BotanicalDefs() {
     <svg width="0" height="0" className="absolute" aria-hidden="true">
       <defs>
         <linearGradient id="leaf-light" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#a5754f" />
-          <stop offset="0.55" stopColor="#7b5036" />
-          <stop offset="1" stopColor="#51301f" />
+          <stop offset="0" stopColor="#6a97f0" />
+          <stop offset="0.55" stopColor="#3561d8" />
+          <stop offset="1" stopColor="#1d3c9e" />
         </linearGradient>
         <linearGradient id="leaf-dark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#875a3b" />
-          <stop offset="1" stopColor="#432517" />
+          <stop offset="0" stopColor="#4470e0" />
+          <stop offset="1" stopColor="#1a3694" />
         </linearGradient>
         <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6e3bd" />
-          <stop offset="0.5" stopColor="#e3bf82" />
-          <stop offset="1" stopColor="#b97f3c" />
+          <stop offset="0" stopColor="#f4f7fb" />
+          <stop offset="0.5" stopColor="#d9e0ea" />
+          <stop offset="1" stopColor="#a3afc0" />
         </linearGradient>
         <linearGradient id="berry" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6e3bd" />
-          <stop offset="1" stopColor="#c08a45" />
+          <stop offset="0" stopColor="#f4f7fb" />
+          <stop offset="1" stopColor="#a3afc0" />
         </linearGradient>
       </defs>
     </svg>
@@ -63,7 +62,7 @@ export function Leaf({
             d={`M0 0C${w} ${at(0.22)} ${w} ${at(0.68)} 0 ${-length}Q${Math.round(w * 0.12)} ${at(0.5)} 0 0Z`}
             fill="url(#leaf-dark)"
           />
-          <g fill="none" stroke="#2f1a10" strokeLinecap="round" strokeWidth={Math.max(1, length / 70)}>
+          <g fill="none" stroke="#0d1d5a" strokeLinecap="round" strokeWidth={Math.max(1, length / 70)}>
             <path d={`M0 0Q${Math.round(w * 0.12)} ${at(0.5)} 0 ${at(0.9)}`} />
             {[0.22, 0.4, 0.58].map((t) => (
               <path
@@ -76,7 +75,7 @@ export function Leaf({
           <path
             d={`M${Math.round(-w * 0.52)} ${at(0.42)}Q${Math.round(-w * 0.56)} ${at(0.62)} ${Math.round(-w * 0.32)} ${at(0.78)}`}
             fill="none"
-            stroke="#d8ab7c"
+            stroke="#a9c8f7"
             strokeLinecap="round"
             strokeWidth={Math.max(1.5, length / 45)}
             opacity="0.55"
@@ -95,21 +94,17 @@ export function Stem({ d, delay = 0 }: { d: string; delay?: number }) {
       d={d}
       pathLength={1}
       fill="none"
-      stroke="#96714f"
+      stroke="#86abf2"
       strokeWidth="5"
       strokeLinecap="round"
     />
   );
 }
 
-const STAMENS: Point[] = [
-  [0, 0], [-13, -9], [2, -17], [16, -8], [15, 9], [1, 17], [-14, 9], [-24, -1], [27, 1],
-];
-
 export function Flower({
   at,
   size,
-  petals = [-8, 52, 108, 172, 232, 296],
+  petals = PETAL_ANGLES,
   delay = 0,
 }: {
   at: Point;
@@ -124,14 +119,14 @@ export function Flower({
           <g key={angle} transform={`rotate(${angle})`}>
             <g className="bloom" style={vars({ "--delay": `${(delay + i * 0.12).toFixed(2)}s` })}>
               <path
-                d="M0 0C-16-24-52-50-47-79C-43-101-19-105-5-94C9-108 40-103 47-79C52-52 18-24 0 0Z"
+                d={PETAL}
                 fill="url(#petal)"
               />
-              <path d="M0 0C18-24 52-52 47-79C44-91 36-98 27-100C38-70 18-36 0 0Z" fill="#a9692c" opacity="0.32" />
+              <path d={PETAL_SHADE} fill="#8995a7" opacity="0.32" />
               <path
-                d="M0-24Q-3-52-1-78M-5-26Q-20-48-23-72M5-26Q20-48 23-70M-9-28Q-28-42-35-60M9-28Q28-42 36-58"
+                d={PETAL_VEINS}
                 fill="none"
-                stroke="#a5682f"
+                stroke="#7d8a9d"
                 strokeWidth="2.2"
                 strokeLinecap="round"
               />
@@ -146,7 +141,7 @@ export function Flower({
             cx={x}
             cy={y}
             r="4.4"
-            fill="#fffaf0"
+            fill="#3561d8"
           />
         ))}
       </g>
@@ -181,7 +176,7 @@ export function Berries({
           pathLength={1}
           d="M0 0Q-60-28-128-20L-160-34M-50-19Q-62-28-80-66M-64-22L-96-34M-46-17L-34-26M-86-23L-78-18M-128-20L-150 12M0 0Q-50-6-108 6L-124 14M-60-4L-62 24M-82 0L-118 24M-68-3L-88 34M-50-4L-72 46M-34-4L-40 34"
           fill="none"
-          stroke="#a5856b"
+          stroke="#8fb4ea"
           strokeWidth="3"
           strokeLinecap="round"
         />
