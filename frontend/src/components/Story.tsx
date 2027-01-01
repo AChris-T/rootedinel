@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { useWeddingData } from "@/lib/store";
+import { useSite } from "@/lib/store";
 import { Kinetic, Scene } from "./Scene";
 
 /** Up to about this length, the story is lit word by word over the photo. */
 const SHORT = 260;
 
 export function Story() {
-  const { story } = useWeddingData();
+  const { story } = useSite();
   const short = story.text.length <= SHORT;
   const words = story.text.split(/\s+/);
 

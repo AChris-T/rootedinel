@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gift, monogram, wishlist } from "@/lib/wedding";
-import { Flower } from "./Botanicals";
+import { Logo } from "./Logo";
 import { Kinetic, Scene } from "./Scene";
 
 export function Gifts() {
@@ -70,9 +70,7 @@ export function Gifts() {
         <div className="gift-card paced">
           <div className="flex items-start justify-between">
             <p className="font-display text-2xl sm:text-3xl">{monogram}</p>
-            <svg viewBox="-110 -110 220 220" className="size-14 sm:size-16" aria-hidden="true">
-              <Flower at={[0, 0]} size={100} petals={[0, 72, 144, 216, 288]} />
-            </svg>
+            <Logo light className="h-14 w-auto sm:h-16" />
           </div>
           <p className="gift-number">
             <Kinetic text={gift.accountNumber} effect="roll" />

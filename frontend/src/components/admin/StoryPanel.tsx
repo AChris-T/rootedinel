@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { saveStory, useWeddingData, type Story } from "@/lib/store";
+import { problem } from "@/lib/api/client";
+import { saveStory, useSite } from "@/lib/store";
+import type { Story } from "@/lib/types";
+import { PageHeader } from "./ui";
 
 export function StoryPanel() {
-  const { story } = useWeddingData();
+  const { story } = useSite();
   // null until something is typed, so the saved story shows through.
   const [draft, setDraft] = useState<Story | null>(null);
   const [status, setStatus] = useState("");
@@ -14,20 +17,25 @@ export function StoryPanel() {
     setDraft({ ...value, ...change });
     setStatus("");
   };
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
     const next = { text: value.text.trim(), reference: value.reference.trim() };
     if (!next.text) return setStatus("Write something before saving.");
-    if (!saveStory(next)) return setStatus("Couldn't save: this browser's storage is full. Remove a photo and try again.");
-    setDraft(null);
-    setStatus("Saved. It's on the website now.");
+    setStatus("Saving…");
+    try {
+      await saveStory(next);
+      setDraft(null);
+      setStatus("Saved. It's on the website now.");
+    } catch (error) {
+      setStatus(problem(error));
+    }
   }
 
   return (
     <>
-      <h1 className="font-display text-4xl">Our story</h1>
-      <p className="mt-2 max-w-2xl text-lg">This appears on the website under “Our story”. Leave a blank line between paragraphs.</p>
-      <form onSubmit={submit} className="mt-6 max-w-2xl space-y-5">
+      <PageHeader title="Our story">This appears on the website under “Our story”. Leave a blank line between paragraphs.</PageHeader>
+      <div className="mt-7 grid items-start gap-3 sm:gap-5 xl:grid-cols-2">
+      <form onSubmit={submit} className="admin-card space-y-5 p-5 sm:p-7">
         <div>
           <label htmlFor="story-text">Story or Scripture</label>
           <textarea id="story-text" rows={9} maxLength={5000} value={value.text} onChange={(e) => edit({ text: e.target.value })} className="admin-field" />
@@ -43,6 +51,12 @@ export function StoryPanel() {
           <p role="status">{status}</p>
         </div>
       </form>
+        <section aria-label="Preview" className="grid min-h-96 content-center gap-4 rounded-2xl bg-royal-deep bg-[linear-gradient(rgb(12_26_82/0.7),rgb(12_26_82/0.85)),url(/photos/roses-wide.webp)] bg-cover bg-center p-7 text-center text-paper sm:p-10">
+          <h2 className="font-script text-5xl text-silver">Our story</h2>
+          <p className="font-display text-xl leading-relaxed wrap-anywhere whitespace-pre-line sm:text-2xl">{value.text}</p>
+          {value.reference && <p className="text-silver">{value.reference}</p>}
+        </section>
+      </div>
     </>
   );
 }
