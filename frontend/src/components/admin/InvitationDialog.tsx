@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { drawInvitation } from "@/lib/invitationCard";
-import type { Guest } from "@/lib/store";
+import { drawInvitation, invitationImage } from "@/lib/invitationCard";
+import { problem } from "@/lib/api/client";
+import { emailInvitation, useAdmin } from "@/lib/store";
+import type { Guest } from "@/lib/types";
 
 export function InvitationDialog({ guest, onClose }: { guest: Guest; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<"drawing" | "ready" | "failed">("drawing");
-  const { fullName, code } = guest;
+  const { emailReady } = useAdmin();
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState("");
+  const { fullName, code, email, phone, invitationSentAt } = guest;
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -26,6 +31,19 @@ export function InvitationDialog({ guest, onClose }: { guest: Guest; onClose: ()
       cancelled = true;
     };
   }, [fullName, code]);
+
+  async function send() {
+    if (!code) return;
+    setSending(true);
+    setFailure("");
+    try {
+      await emailInvitation(guest.id, await invitationImage({ fullName, code }));
+    } catch (error) {
+      setFailure(problem(error));
+    } finally {
+      setSending(false);
+    }
+  }
 
   function download() {
     canvas.current?.toBlob((blob) => {
@@ -58,17 +76,31 @@ export function InvitationDialog({ guest, onClose }: { guest: Guest; onClose: ()
             The QR code holds <strong className="font-semibold">{code}</strong>, which belongs to this guest only.
           </p>
           <p className="mt-3">
-            {guest.email
-              ? `Emails aren't connected yet. Until then, download this and send it to ${guest.email} or ${guest.phone}.`
-              : `This guest gave no email. Download this and send it to ${guest.phone}, for example on WhatsApp.`}
+            {!email
+              ? `This guest gave no email. Download this and send it to ${phone}, for example on WhatsApp.`
+              : !emailReady
+                ? `Email isn't set up yet. Until then, download this and send it to ${email} or ${phone}.`
+                : invitationSentAt
+                  ? `Emailed to ${email} on ${new Date(invitationSentAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}.`
+                  : `Not emailed to ${email} yet.`}
           </p>
+          {failure && (
+            <p role="alert" className="mt-3 text-[#9a2f14]">
+              {failure}
+            </p>
+          )}
           {state === "failed" && (
             <p role="alert" className="mt-3 text-[#9a2f14]">
               The invitation couldn&apos;t be created. Close this and try again.
             </p>
           )}
           <div className="mt-6 flex flex-wrap gap-3">
-            <button type="button" onClick={download} disabled={state !== "ready"} className="admin-button admin-primary">
+            {email && emailReady && (
+              <button type="button" onClick={send} disabled={state !== "ready" || sending} className="admin-button admin-primary">
+                {sending ? "Sending…" : invitationSentAt ? "Email it again" : "Email it"}
+              </button>
+            )}
+            <button type="button" onClick={download} disabled={state !== "ready"} className={`admin-button ${email && emailReady ? "" : "admin-primary"}`}>
               Download IV
             </button>
             <button type="button" onClick={() => dialog.current?.close()} className="admin-button">

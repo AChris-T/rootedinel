@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { registerGuest, type Registration } from "@/lib/store";
+import { ApiError, problem } from "@/lib/api/client";
+import { registerGuest } from "@/lib/store";
+import type { Registration } from "@/lib/types";
 import Image from "next/image";
 import { Berries, Flower, Leaf, Stem } from "./Botanicals";
 import { Kinetic, Scene } from "./Scene";
@@ -17,8 +19,8 @@ function validate(form: Registration): Errors {
   if (digits < 10 || digits > 15 || /[^\d\s()+-]/.test(form.phone)) {
     errors.phone = "Enter a full phone number, such as 0803 123 4567.";
   }
-  if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = "Enter a complete email address, or leave this empty.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    errors.email = "Enter a complete email address, such as name@example.com.";
   }
   if (!form.invitedBy) errors.invitedBy = "Enter the name of the person who invited you.";
   if (!form.relationship) errors.relationship = "Choose your relationship to the person who invited you.";
@@ -28,6 +30,7 @@ function validate(form: Registration): Errors {
 export function RegistrationForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState("");
+  const [sending, setSending] = useState(false);
   const [registered, setRegistered] = useState<Registration | null>(null);
   const thanks = useRef<HTMLDivElement>(null);
 
@@ -35,8 +38,9 @@ export function RegistrationForm() {
     if (registered) thanks.current?.focus();
   }, [registered]);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending) return;
     const element = event.currentTarget;
     const values = new FormData(element);
     const get = (name: string) => String(values.get(name) ?? "").trim();
@@ -56,10 +60,22 @@ export function RegistrationForm() {
       (element.elements.namedItem(first) as HTMLElement).focus();
       return;
     }
-    const result = registerGuest(form);
-    if (result === "ok") setRegistered(form);
-    else if (result === "duplicate") setErrors({ phone: "This phone number is already registered." });
-    else setFailure("We couldn't save your registration. Please try again.");
+    setSending(true);
+    try {
+      await registerGuest(form);
+      setRegistered(form);
+    } catch (error) {
+      const status = error instanceof ApiError ? error.status : 0;
+      if (status === 409) {
+        setErrors({ email: "This email is already registered. Each guest needs their own." });
+        (element.elements.namedItem("email") as HTMLElement).focus();
+      }
+      else if (status === 400) setFailure("Some details weren't accepted. Check them and try again.");
+      else if (status === 429) setFailure("Too many replies came from your network just now. Please try again in an hour.");
+      else setFailure(problem(error));
+    } finally {
+      setSending(false);
+    }
   }
 
   const field = (name: keyof Registration) => ({
@@ -94,7 +110,7 @@ export function RegistrationForm() {
           <Kinetic text="Will you join us?" effect="wave" />
         </h2>
         <p className="mt-[1.4svh] text-base lg:pr-24 lg:text-lg">
-          <Kinetic text="Fill in this card. Once we confirm your details, your personal invitation will follow." effect="lift" />
+          <Kinetic text="Fill in one card for each guest, with their own email. Once we confirm your details, your personal invitation will follow." effect="lift" />
         </p>
 
       {registered ? (
@@ -102,7 +118,7 @@ export function RegistrationForm() {
           <h3 className="font-display text-3xl text-balance break-words">Thank you, {registered.fullName}</h3>
           <p className="mt-4 text-lg">
             Your registration has been received and is waiting for approval. Your invitation, with its own entry code,
-            will follow{registered.email ? ` at ${registered.email}` : ""} once it is approved.
+            will follow to {registered.email} once it is approved.
           </p>
           <button type="button" onClick={() => setRegistered(null)} className="button button-outline mt-8">
             Register another guest
@@ -121,8 +137,8 @@ export function RegistrationForm() {
             {error("phone")}
           </div>
           <div>
-            <label htmlFor="email">Email (optional)</label>
-            <input {...field("email")} type="email" autoComplete="email" maxLength={120} />
+            <label htmlFor="email">Email address</label>
+            <input {...field("email")} type="email" autoComplete="email" maxLength={120} required />
             {error("email")}
           </div>
           <div>
@@ -147,8 +163,8 @@ export function RegistrationForm() {
             <textarea {...field("message")} rows={2} maxLength={500} />
           </div>
           <div className="col-span-2">
-            <button type="submit" className="button button-royal">
-              Send my reply
+            <button type="submit" aria-disabled={sending} className="button button-royal aria-disabled:opacity-70">
+              {sending ? "Sending…" : "Send my reply"}
             </button>
             <p role="alert" className="mt-2 text-[#9a2f14] empty:mt-0">
               {failure}

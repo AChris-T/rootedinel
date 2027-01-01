@@ -7,6 +7,15 @@ const HEIGHT = 1620;
 
 type Ctx = CanvasRenderingContext2D;
 
+/** The same card as a JPEG, small enough to email. */
+export async function invitationImage(guest: { fullName: string; code: string }) {
+  const canvas = document.createElement("canvas");
+  await drawInvitation(canvas, guest);
+  return new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The card couldn't be drawn."))), "image/jpeg", 0.9),
+  );
+}
+
 function flower(ctx: Ctx, x: number, y: number, size: number) {
   ctx.save();
   ctx.translate(x, y);

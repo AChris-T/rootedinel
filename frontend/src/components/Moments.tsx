@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { useWeddingData } from "@/lib/store";
+import { useSite } from "@/lib/store";
 import { wedding } from "@/lib/wedding";
 import type { Motion } from "./Petals";
 import { Kinetic } from "./Scene";
@@ -15,7 +15,7 @@ const REST = 1200; // ms to wait after someone scrolls the reel themselves
 
 /** A reel of photos that glides by itself in an endless loop. */
 export function Moments({ motion }: { motion: Motion }) {
-  const { photos } = useWeddingData();
+  const { photos } = useSite();
   const track = useRef<HTMLUListElement>(null);
   const step = useRef<(direction: 1 | -1) => void>(() => {});
   const [choice, setChoice] = useState<boolean | null>(null);
@@ -201,7 +201,7 @@ export function Moments({ motion }: { motion: Motion }) {
               width={width}
               height={height}
               loading={near ? "eager" : "lazy"}
-              unoptimized={src.startsWith("data:")}
+              unoptimized={!src.startsWith("/photos/")}
               sizes="(width >= 64rem) 32rem, 78vw"
               className="reel-photo"
             />

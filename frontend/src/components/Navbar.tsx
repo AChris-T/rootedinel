@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { calendarHref, monogram } from "@/lib/wedding";
-import { Flower } from "./Botanicals";
+import { Logo } from "./Logo";
 
 const LINKS = [
   { href: "#home", label: "Home" },
@@ -60,9 +60,7 @@ export function Navbar() {
         className="enter mx-auto flex items-center justify-between px-6 py-4 sm:px-10 lg:px-[6vw]"
       >
         <a href="#home" className="flex items-center gap-3 font-display text-3xl text-silver lg:text-4xl">
-          <svg viewBox="-110 -110 220 220" className="size-11 lg:size-12" aria-hidden="true">
-            <Flower at={[0, 0]} size={100} petals={[0, 72, 144, 216, 288]} />
-          </svg>
+          <Logo light className="h-11 w-auto lg:h-13" />
           {monogram}
         </a>
 
