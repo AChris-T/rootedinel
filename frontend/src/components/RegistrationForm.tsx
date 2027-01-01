@@ -2,30 +2,12 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, problem } from "@/lib/api/client";
+import { readForm, RELATIONSHIPS, validate, type Errors } from "@/lib/registration";
 import { registerGuest } from "@/lib/store";
 import type { Registration } from "@/lib/types";
 import Image from "next/image";
 import { Berries, Flower, Leaf, Stem } from "./Botanicals";
 import { Kinetic, Scene } from "./Scene";
-
-const RELATIONSHIPS = ["Family", "Friend", "Colleague", "Church member", "Schoolmate", "Neighbour", "Other"];
-
-type Errors = Partial<Record<keyof Registration, string>>;
-
-function validate(form: Registration): Errors {
-  const errors: Errors = {};
-  if (form.fullName.length < 3) errors.fullName = "Enter your full name.";
-  const digits = form.phone.replace(/\D/g, "").length;
-  if (digits < 10 || digits > 15 || /[^\d\s()+-]/.test(form.phone)) {
-    errors.phone = "Enter a full phone number, such as 0803 123 4567.";
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-    errors.email = "Enter a complete email address, such as name@example.com.";
-  }
-  if (!form.invitedBy) errors.invitedBy = "Enter the name of the person who invited you.";
-  if (!form.relationship) errors.relationship = "Choose your relationship to the person who invited you.";
-  return errors;
-}
 
 export function RegistrationForm() {
   const [errors, setErrors] = useState<Errors>({});
@@ -42,16 +24,7 @@ export function RegistrationForm() {
     event.preventDefault();
     if (sending) return;
     const element = event.currentTarget;
-    const values = new FormData(element);
-    const get = (name: string) => String(values.get(name) ?? "").trim();
-    const form: Registration = {
-      fullName: get("fullName"),
-      phone: get("phone"),
-      email: get("email"),
-      invitedBy: get("invitedBy"),
-      relationship: get("relationship"),
-      message: get("message"),
-    };
+    const form = readForm(element);
     const found = validate(form);
     setErrors(found);
     setFailure("");

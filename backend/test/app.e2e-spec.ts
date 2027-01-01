@@ -177,6 +177,17 @@ describe('API', () => {
     });
   });
 
+  it('lets an admin add a guest, by the same rules', async () => {
+    await api().post('/api/admin/guests').send(ada).expect(401);
+    const { body } = await admin('post', 'guests').send(ada).expect(201);
+    expect(body).toMatchObject({ status: 'pending', code: null });
+    expect(await guests()).toEqual([body]);
+    await admin('post', 'guests').send(ada).expect(409);
+    await admin('post', 'guests')
+      .send({ ...ada, email: '' })
+      .expect(400);
+  });
+
   it('gives a code on approval and keeps the same one afterwards', async () => {
     await register();
     const [{ id }] = await guests();

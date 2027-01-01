@@ -6,7 +6,7 @@ import { adminApi } from "./api/admin";
 import { ApiError, whenLoggedOut } from "./api/client";
 import { siteApi } from "./api/site";
 import { seedPhotos, seedStory } from "./seed";
-import type { Guest, GuestList, GuestStatus, Photo, Site, Story } from "./types";
+import type { Guest, GuestList, GuestStatus, Photo, Registration, Site, Story } from "./types";
 
 function createStore<T>(initial: T, onFirstUse: () => void) {
   let value = initial;
@@ -77,6 +77,14 @@ export async function logOut() {
 function replaceGuest(guest: Guest) {
   const { guests } = admin.get();
   admin.set({ ...admin.get(), guests: guests.map((g) => (g.id === guest.id ? guest : g)) });
+  return guest;
+}
+
+export async function addGuest(form: Registration) {
+  const guest = await adminApi.addGuest(form);
+  const { guests } = admin.get();
+  // A refresh may have brought the new guest already.
+  admin.set({ ...admin.get(), guests: [guest, ...guests.filter((g) => g.id !== guest.id)] });
   return guest;
 }
 

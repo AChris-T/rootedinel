@@ -37,9 +37,9 @@ export class GuestsService {
 
   async register(form: RegisterDto) {
     try {
-      await this.db.query(
+      const [guest] = await this.db.query<Guest>(
         `INSERT INTO guests (full_name, phone, email, email_key, invited_by, relationship, message)
-         VALUES ($1, $2, $3, lower($3), $4, $5, $6)`,
+         VALUES ($1, $2, $3, lower($3), $4, $5, $6) RETURNING ${COLUMNS}`,
         [
           form.fullName,
           form.phone,
@@ -49,6 +49,7 @@ export class GuestsService {
           form.message,
         ],
       );
+      return guest;
     } catch (error) {
       if (isDuplicate(error))
         throw new ConflictException(
